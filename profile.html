@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Profile | AI Career Coach</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+  <div class="profile-container">
+
+    <h2>Complete Your Profile</h2>
+    <p class="subtitle">Tell us about your background so we can guide your career better 🚀</p>
+
+    <form id="profileForm">
+
+      <!-- Profile Image -->
+      <!-- <div class="image-box">
+        <label>Profile Photo</label>
+        <input type="file" id="profileImg" accept="image/*">
+        <img id="previewImg" src="default-avatar.png" alt="Preview">
+      </div> -->
+
+      <!-- Industry -->
+      <div class="input-group">
+        <label>Industry</label>
+        <select id="industry" required>
+          <option value="">Select your industry</option>
+          <option>Software Development</option>
+          <option>Data Science</option>
+          <option>Cybersecurity</option>
+          <option>Marketing</option>
+          <option>Finance</option>
+          <option>Healthcare</option>
+          <option>Design</option>
+        </select>
+      </div>
+
+      <!-- Specialization -->
+      <div class="input-group">
+        <label>Specialization</label>
+        <input type="text" id="specialization" placeholder="e.g. Frontend Developer" required>
+      </div>
+
+      <!-- Experience -->
+      <div class="input-group">
+        <label>Experience (Years)</label>
+        <input type="number" id="experience" min="0" placeholder="e.g. 2" required>
+      </div>
+
+      <!-- Skills -->
+      <div class="input-group">
+        <label>Skills (comma separated)</label>
+        <input type="text" id="skills" placeholder="e.g. HTML, CSS, JS" required>
+      </div>
+
+      <!-- Bio -->
+      <div class="input-group">
+        <label>Short Bio</label>
+        <textarea id="bio" placeholder="Tell us about yourself..." rows="4"></textarea>
+      </div>
+
+      <button type="submit" class="btn">Save Profile</button>
+
+    </form>
+  </div>
+
+
+  <script>
+    // Image Preview
+    // const imgInput = document.getElementById("profileImg");
+    // const previewImg = document.getElementById("previewImg");
+
+    // imgInput.addEventListener("change", function() {
+    //   const file = this.files[0];
+    //   if (file) {
+    //     previewImg.src = URL.createObjectURL(file);
+    //   }
+    // });
+
+    // Save Profile
+    const profileForm = document.getElementById("profileForm");
+
+    profileForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const industry = document.getElementById("industry").value;
+      const specialization = document.getElementById("specialization").value;
+      const experience = document.getElementById("experience").value;
+      const skills = document.getElementById("skills").value.split(",").map(s => s.trim());
+      const bio = document.getElementById("bio").value;
+
+      // const imageData = previewImg.src; // Base64 string of uploaded image
+
+      const profile = {
+        industry,
+        specialization,
+        experience,
+        skills,
+        bio,
+      };
+
+      localStorage.setItem("userProfile", JSON.stringify(profile));
+
+      alert("Profile completed successfully!");
+      window.location.href = "account.html"; // Redirect to account page
+    });
+  </script>
+
+</body>
+</html>

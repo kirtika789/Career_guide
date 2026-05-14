@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | AI Career Coach</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to continue your career journey 🌟</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+          <small class="error" id="passwordError"></small>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+
+        <p class="redirect">
+          Don't have an account? <a href="signup.html">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+
+      emailError.textContent = "";
+      passwordError.textContent = "";
+
+      let valid = true;
+
+      if (email === "") {
+        emailError.textContent = "Email is required.";
+        valid = false;
+      }
+
+      if (password === "") {
+        passwordError.textContent = "Password is required.";
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const savedUser = JSON.parse(localStorage.getItem("registeredUser"));
+
+      // Check if user exists
+      if (!savedUser || savedUser.email !== email) {
+        emailError.textContent = "No account found with this email.";
+        return;
+      }
+
+      // Check password
+      if (savedUser.password !== password) {
+        passwordError.textContent = "Incorrect password.";
+        return;
+      }
+
+      // Login success
+      savedUser.loggedIn = true;
+      localStorage.setItem("registeredUser", JSON.stringify(savedUser));
+
+      alert("Login successful!");
+      window.location.href = "index.html"; // redirect to home
+    });
+  </script>
+</body>
+</html>

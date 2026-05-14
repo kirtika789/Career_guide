@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Skill Quiz | AI Career Coach</title>
+  <!-- <link rel="stylesheet" href="quiz.css" /> -->
+   <style>
+/* General Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  /* background: #85c8f4; */
+  background-image: url(https://media.gettyimages.com/id/1428792471/video/questions-marks-animated-4k-chroma-key-loopable.jpg?s=640x640&k=20&c=NVrrUbjIsROPtezyXovnQA96E7p5i9MV_vvdZDSOVnA=);
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  background: #222;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #00d4ff;
+}
+
+/* Quiz Container */
+.quiz-container {
+  flex: 1;
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 20px;
+  background :rgba(255, 255, 255, 0);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.quiz-container h1 {
+  color: #e8ebee;
+  margin-bottom: 10px;
+}
+
+.intro-text {
+  color: #f2f2f5;
+  margin-bottom: 25px;
+}
+
+#question {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: whitesmoke;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* color: whitesmoke; */
+}
+
+.option-btn {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0);
+  color: whitesmoke;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.option-btn:hover {
+  background: #050506;
+}
+
+.option-btn.correct {
+  background: #a0e7a0;
+}
+
+.option-btn.wrong {
+  background: #f7a8a8;
+}
+
+.quiz-controls {
+  margin-top: 25px;
+}
+
+.btn {
+  background: #0078ff;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #005fcc;
+}
+
+/* Result Box */
+.result-box {
+  text-align: center;
+  padding: 30px;
+}
+
+.result-box.hidden,
+#quiz-box.hidden {
+  display: none;
+}
+
+.result-box h2 {
+  color: #0078ff;
+  margin-bottom: 10px;
+}
+
+#score {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #e8ebee;
+}
+#message{
+  color: #e8ebee;
+}
+/* Footer */
+.footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+   </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">AI Career Coach</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="internship.html">🎯 Internships</a></li>
+        <li><a href="account.html">👤 My Account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Quiz Container -->
+  <main class="quiz-container">
+    <h1>🧠 Career Skill Assessment</h1>
+    <p class="intro-text">Test your knowledge and discover how ready you are for your dream career!</p>
+
+    <div id="quiz-box">
+      <!-- Question will appear here -->
+      <div id="question-box">
+        <h2 id="question">Question text...</h2>
+        <div id="options" class="options"></div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="quiz-controls">
+        <button id="next-btn" class="btn">Next →</button>
+      </div>
+    </div>
+
+    <div id="result-box" class="result-box hidden">
+      <h2>Your Score</h2>
+      <p id="score"></p>
+      <p id="message"></p>
+      <button id="retry-btn" class="btn">🔁 Try Again</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 AI Career Coach | Empowering Your Career Journey 🌟</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const quizData = [
+      {
+        question: "Which of the following is a soft skill?",
+        options: ["Python", "Communication", "Excel", "SQL"],
+        correct: 1
+      },
+      {
+        question: "What does HTML stand for?",
+        options: [
+          "HyperText Makeup Language",
+          "HyperText Markup Language",
+          "HighText Machine Language",
+          "Home Tool Markup Language"
+        ],
+        correct: 1
+      },
+      {
+        question: "Which data structure uses FIFO (First In, First Out)?",
+        options: ["Stack", "Queue", "Tree", "Graph"],
+        correct: 1
+      },
+      {
+        question: "Which of the following is best for data analysis?",
+        options: ["C", "Python", "CSS", "HTML"],
+        correct: 1
+      },
+      {
+        question: "Which skill helps most in job interviews?",
+        options: ["Confidence", "Luck", "Copying answers", "Silence"],
+        correct: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const resultBox = document.getElementById("result-box");
+    const scoreEl = document.getElementById("score");
+    const messageEl = document.getElementById("message");
+    const retryBtn = document.getElementById("retry-btn");
+
+    function loadQuestion() {
+      const current = quizData[currentQuestion];
+      questionEl.textContent = current.question;
+      optionsEl.innerHTML = "";
+
+      current.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.classList.add("option-btn");
+        btn.addEventListener("click", () => selectOption(index, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIndex, btn) {
+      const correctIndex = quizData[currentQuestion].correct;
+      const allBtns = document.querySelectorAll(".option-btn");
+
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === quizData[currentQuestion].options[correctIndex]) {
+          b.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === correctIndex) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      document.getElementById("quiz-box").classList.add("hidden");
+      resultBox.classList.remove("hidden");
+      scoreEl.textContent = `You scored ${score} out of ${quizData.length}`;
+
+      if (score >= 4) {
+        messageEl.textContent = "🌟 Excellent! You're career-ready!";
+      } else if (score >= 2) {
+        messageEl.textContent = "👍 Good effort! Keep learning and improving!";
+      } else {
+        messageEl.textContent = "💡 You can do better! Keep practicing your skills.";
+      }
+      // ✅ SAVE RESULT ONLY NOW
+        localStorage.setItem("quizTaken", "yes");
+        localStorage.setItem("quizScore", score);
+
+  //     Optional delay (1 sec), then redirect
+  //     setTimeout(() => {
+  //     window.location.href = "account.html";
+  //     }, 1500);
+      // -----------------------------
+// SAVE QUIZ ATTEMPTS HERE
+// -----------------------------
+
+let previousScores = JSON.parse(localStorage.getItem("quizScores")) || [];
+previousScores.push(score);
+
+// Save updated score list
+localStorage.setItem("quizScores", JSON.stringify(previousScores));
+localStorage.setItem("quizTaken", "yes");
+
+// Redirect to account page after 2 seconds
+setTimeout(() => {
+    window.location.href = "account.html";
+}, 2000);
+
+    }
+    retryBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      resultBox.classList.add("hidden");
+      document.getElementById("quiz-box").classList.remove("hidden");
+      loadQuestion();
+    });
+
+    // Load first question on start
+    loadQuestion();
+
+  </script>
+</body>
+</html>
