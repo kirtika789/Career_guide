@@ -8,25 +8,32 @@
 </head>
 <body>
   <!-- Navbar -->
-  <header class="navbar fade-in">
-    <div class="logo">AI Career Coach</div>
-    <nav>
-      <ul>
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how">How It Works</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li>
+<header class="navbar fade-in">
+  <div class="logo">AI Career Coach</div>
+   <!-- Mobile Menu Button -->
+   <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+    ☰
+   </button>
+  <nav id="nav-menu">
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li>
         <button id="auth-btn" class="btn glow">Login</button>
-        </li>
-
-        <!-- 🌗 Theme Toggle Button -->
-        <li>
-          <button id="theme-toggle" class="btn secondary" title="Toggle theme">🌙</button>
-        </li>
-      </ul>
-    </nav>
-  </header>
+      </li>
+      <!-- Theme Toggle Button -->
+      <li>
+        <button
+          id="theme-toggle"
+          class="btn secondary"
+          title="Toggle theme"
+        >🌙</button>
+      </li>
+    </ul>
+  </nav>
+</header>
 
   <!-- Hero -->
   <section class="hero" id="hero">
@@ -243,6 +250,32 @@
   // document.getElementById("edit-profile").addEventListener("click", () => {
   //   window.location.href = "profile.html";
   // });
+
+  
+// MOBILE NAVBAR
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+menuToggle.addEventListener("click", function () {
+  navMenu.classList.toggle("active");
+  // Change ☰ to ✕
+  if (navMenu.classList.contains("active")) {
+    menuToggle.textContent = "✕";
+  } else {
+    menuToggle.textContent = "☰";
+  }
+});
+
+// Close mobile menu after clicking a link
+
+const navLinks = document.querySelectorAll("#nav-menu a");
+
+navLinks.forEach(function(link) {
+  link.addEventListener("click", function() {
+    navMenu.classList.remove("active");
+    menuToggle.textContent = "☰";
+  });
+});
   </script>
 </body>
 </html>

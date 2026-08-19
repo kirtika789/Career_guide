@@ -292,3 +292,123 @@ body, .feature-card, .navbar, .step, .faq-question {
   margin: 20px auto 0;
   width: 100%;
 }
+/* =====================================
+   MOBILE NAVBAR
+===================================== */
+
+/* Hamburger button - hidden on desktop */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #0078ff;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* TABLET + MOBILE */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    width: 100%;
+    min-height: 70px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1000;
+  }
+
+  .logo {
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  /* Show hamburger */
+  .menu-toggle {
+    display: block;
+    z-index: 1002;
+  }
+
+  /* Hide navigation initially */
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 1001;
+  }
+
+  /* Show navigation when menu is opened */
+  .navbar nav.active {
+    display: block;
+  }
+
+  .navbar nav ul {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    margin: 0;
+    padding: 10px 0;
+    list-style: none;
+  }
+  .navbar nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Navigation links */
+  .navbar nav ul li a {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .navbar nav ul li a:hover {
+    background: #f2f6ff;
+    color: #0078ff;
+  }
+
+  /* Login button */
+  .navbar nav ul li .btn {
+    margin: 10px auto;
+  }
+
+  /* Theme button */
+  #theme-toggle {
+    margin: 10px auto;
+  }
+
+  /* Prevent hero from hiding behind navbar */
+  .hero {
+    padding-top: 50px;
+  }
+}
+
+   /* SMALL PHONES */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 14px 18px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .menu-toggle {
+    font-size: 26px;
+  }
+  .hero {
+    padding-top: 45px;
+  }
+}
