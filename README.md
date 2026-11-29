@@ -32,7 +32,7 @@ A student-focused career guidance platform designed to help students explore car
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/kirtika789/Career_guide
    ```
 
 2. Navigate to the project folder:
